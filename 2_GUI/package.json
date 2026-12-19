@@ -1,0 +1,9 @@
+{
+  "name": "somocut",
+  "private": true,
+  "type": "module",
+  "description": "로컬 영상 편집기 화면 + 서버 (의존성 없음)",
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}

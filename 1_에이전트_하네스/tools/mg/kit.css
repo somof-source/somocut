@@ -1,0 +1,30 @@
+/* 모션그래픽 공용 디자인 — 모든 MG 페이지가 이 파일을 쓴다 (색·글꼴·카드·헤드라인 규칙을 한 곳에서) */
+@font-face { font-family: 'Paperlogy'; src: url('../../../2_GUI/public/fonts/Paperlogy-4Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Paperlogy'; src: url('../../../2_GUI/public/fonts/Paperlogy-6SemiBold.ttf'); font-weight: 600; }
+@font-face { font-family: 'Paperlogy'; src: url('../../../2_GUI/public/fonts/Paperlogy-7Bold.ttf'); font-weight: 700; }
+@font-face { font-family: 'Paperlogy'; src: url('../../../2_GUI/public/fonts/Paperlogy-8ExtraBold.ttf'); font-weight: 800; }
+@font-face { font-family: 'Paperlogy'; src: url('../../../2_GUI/public/fonts/Paperlogy-9Black.ttf'); font-weight: 900; }
+:root {
+  --bg: #0a111e; --bg2: #0e1728; --card: #111c30; --line: #24324d; --line2: #33476b;
+  --text: #f2f5fb; --muted: #7d8aa5; --accent: #ff9f1c; --accent2: #ffc266; --red: #ff4d5e; --green: #3ee08f; --blue: #5aa9ff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); color: var(--text); font-family: 'Paperlogy', 'Apple SD Gothic Neo', sans-serif; }
+#stage { position: absolute; inset: 0; overflow: hidden;
+  background:
+    radial-gradient(1200px 900px at 50% 38%, #13223d 0%, transparent 70%),
+    radial-gradient(circle, #1b2942 1.5px, transparent 1.6px) 0 0 / 36px 36px,
+    var(--bg); }
+.mono { font-family: Menlo, 'SF Mono', monospace; letter-spacing: 0.04em; }
+.hud { position: absolute; top: 120px; left: 72px; right: 72px; display: flex; justify-content: space-between; align-items: flex-start; font-size: 26px; color: var(--muted); }
+.hud .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); margin-right: 12px; vertical-align: middle; }
+.hud b { color: var(--text); font-weight: 600; }
+/* 모션그래픽 안의 헤드라인 글씨는 쓰지 않는다 — 자막은 편집기에서 위에 오버레이로 깐다 */
+.headline { display: none !important; position: absolute; left: 72px; right: 72px; top: 1540px; font-weight: 800; font-size: 74px; line-height: 1.22; letter-spacing: -0.02em; }
+.headline .l1 { color: var(--text); display: block; }
+.headline .l2 { color: var(--accent); display: block; }
+.card { position: absolute; background: var(--card); border: 2px solid var(--line); border-radius: 22px; box-shadow: 0 20px 60px #0008; }
+.chip { display: inline-block; padding: 8px 18px; border-radius: 999px; border: 2px solid var(--line2); color: var(--muted); font-size: 26px; font-weight: 600; background: #0d1626; }
+.chip.on { border-color: var(--accent); color: var(--accent2); background: #2a1d08; }
+.node { position: absolute; transform: translate(-50%, -50%); border-radius: 50%; display: grid; place-items: center; text-align: center; font-weight: 800; }
+svg.wires { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: visible; }

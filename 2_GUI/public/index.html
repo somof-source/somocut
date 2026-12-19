@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SomoCut</title>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand"><span class="logo">▶</span> SomoCut</div>
+    <div class="project-switch" id="projectSwitch"></div>
+    <div class="topbar-right">
+      <button class="agent-pill" id="agentPill" title="AI 에이전트 상태"><span class="dot"></span><span class="label">AI 오프라인</span></button>
+      <button class="btn-export" id="btnExport">⇪ 내보내기</button>
+    </div>
+  </header>
+
+  <nav class="stepper" id="stepper"></nav>
+
+  <main class="workspace">
+    <section class="panel left-panel">
+      <nav class="main-tabs" id="leftTabs"></nav>
+      <div class="left-body">
+        <aside class="subnav" id="subnav"></aside>
+        <div class="left-content" id="leftContent"></div>
+      </div>
+    </section>
+    <div class="splitter col" data-split="left" title="끌어서 너비 조절 · 더블클릭 = 기본값"></div>
+
+    <section class="panel preview-panel">
+      <div class="panel-head"><span>재생기</span><span class="muted" id="previewInfo"></span></div>
+      <div class="stage" id="stage">
+        <canvas id="previewCanvas"></canvas>
+      </div>
+      <div class="player-bar">
+        <div class="timecode"><span class="tc-cur" id="tcCur">00:00:00:00</span><span class="tc-total" id="tcTotal">00:00:00:00</span></div>
+        <button class="play-btn" id="btnPlay" title="재생/일시정지 (Space)"></button>
+        <div class="player-right">
+          <select id="ratioSelect" title="화면 비율"></select>
+          <button class="icon-btn" id="btnFullscreen" title="전체 화면">⛶</button>
+        </div>
+      </div>
+    </section>
+    <div class="splitter col" data-split="right" title="끌어서 너비 조절 · 더블클릭 = 기본값"></div>
+
+    <section class="panel right-panel">
+      <nav class="right-tabs" id="rightTabs"></nav>
+      <div class="right-content" id="rightContent"></div>
+    </section>
+  </main>
+  <div class="splitter row" data-split="top" title="끌어서 높이 조절 · 더블클릭 = 기본값"></div>
+
+  <section class="panel timeline-panel">
+    <div class="tl-toolbar" id="tlToolbar"></div>
+    <div class="tl-scroll" id="tlScroll"></div>
+  </section>
+</div>
+
+<div id="toasts"></div>
+<div id="modalRoot"></div>
+<input type="file" id="fileInput" multiple hidden accept="video/*,audio/*,image/*">
+<script type="module" src="/js/layout.js"></script>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

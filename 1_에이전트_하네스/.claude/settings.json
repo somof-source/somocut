@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node cli.mjs:*)",
+      "Bash(open:*)",
+      "Read(../내 영상/**)",
+      "Edit(../내 영상/**)",
+      "Write(../내 영상/**)"
+    ],
+    "additionalDirectories": ["../내 영상/"]
+  }
+}

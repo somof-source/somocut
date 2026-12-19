@@ -1,0 +1,6 @@
+{
+  "name": "somocut-harness",
+  "private": true,
+  "type": "module",
+  "description": "영상 제작 에이전트 하네스. 명령은 node cli.mjs help"
+}
